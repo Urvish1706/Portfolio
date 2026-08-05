@@ -238,49 +238,51 @@ img, video, iframe {
     }
 
     /* ── Hero ──
-       Remove Bootstrap's min-vh-100 effect on the row,
-       add only enough top padding to clear the fixed navbar,
-       stack columns vertically (image on top, text below).
+       Kill both sources of excess height:
+         1. The section's own min-height:100vh
+         2. Bootstrap's min-vh-100 class on the inner row
+       Use padding alone to control vertical space.
     ── */
     .hero {
-        min-height: 100svh;
-        min-height: 100vh;
-        padding-top: 70px;   /* clears the ~60px fixed navbar */
-        padding-bottom: 40px;
-        align-items: flex-start;
-    }
-
-    /* Override Bootstrap's min-vh-100 on the row — it doubles the height */
-    .hero .row.min-vh-100 {
         min-height: unset !important;
         height: auto !important;
+        padding-top: 72px;    /* just enough to clear the ~60px fixed navbar */
+        padding-bottom: 40px;
+        align-items: flex-start;
+        display: block;       /* remove flex so height is driven by content */
     }
 
-    /* Stack: image column first (top), text column second (bottom) */
+    /* Kill Bootstrap's min-vh-100 on the row — the main culprit */
+    .hero .row.min-vh-100,
     .hero .row {
+        min-height: unset !important;
+        height: auto !important;
         flex-direction: column-reverse;
         text-align: center;
         align-items: center;
         gap: 0;
         padding-top: 0;
+        padding-bottom: 0;
     }
 
     .hero .col-lg-6 {
         width: 100%;
         max-width: 100%;
         flex: none;
+        padding-left: 12px;
+        padding-right: 12px;
     }
 
-    /* Profile image — centered, no excessive margin */
+    /* Profile image — centered, tight margin */
     .profile-wrapper {
         width: 260px;
         height: 260px;
-        margin: 20px auto 10px;
+        margin: 16px auto 8px;
     }
 
-    /* Text column spacing */
+    /* Text column — no extra bottom gap */
     .hero .col-lg-6:last-child {
-        padding-bottom: 20px;
+        padding-bottom: 0;
     }
 
     .hero-tag  { font-size: clamp(15px, 3vw, 20px); }
@@ -321,10 +323,19 @@ img, video, iframe {
 ============================================================ */
 @media (max-width: 768px) {
 
-    /* Hero */
+    /* Hero — content-height only, no viewport-height forcing */
     .hero {
-        padding-top: 65px;
-        padding-bottom: 30px;
+        min-height: unset !important;
+        height: auto !important;
+        padding-top: 68px;
+        padding-bottom: 32px;
+        display: block !important;
+    }
+
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
     }
 
     .profile-wrapper {
@@ -411,8 +422,16 @@ img, video, iframe {
 
     /* Hero */
     .hero {
-        padding-top: 60px;
-        padding-bottom: 24px;
+        min-height: unset !important;
+        height: auto !important;
+        padding-top: 62px;
+        padding-bottom: 28px;
+    }
+
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
     }
 
     .profile-wrapper {
@@ -465,7 +484,16 @@ img, video, iframe {
 @media (max-width: 400px) {
 
     .hero {
+        min-height: unset !important;
+        height: auto !important;
         padding-top: 58px;
+        padding-bottom: 24px;
+    }
+
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
     }
 
     .profile-wrapper {
