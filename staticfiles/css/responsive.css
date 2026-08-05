@@ -1,0 +1,503 @@
+/* ============================================================
+   RESPONSIVE.CSS
+   Breakpoints:
+     ≤1200px  Large tablet / small laptop
+     ≤992px   Tablet landscape / hamburger trigger
+     ≤768px   Tablet portrait
+     ≤576px   Mobile
+     ≤400px   Small mobile
+   Desktop styles in style.css are never touched here.
+============================================================ */
+
+/* ── Global overflow guard ── */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================================
+   HAMBURGER BUTTON
+   Hidden on desktop, shown via media query below
+============================================================ */
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1200;
+    flex-shrink: 0;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    border-radius: 3px;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* X state when open */
+.hamburger-btn.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger-btn.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger-btn.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============================================================
+   MOBILE NAV OVERLAY
+   Full-screen menu that slides in on mobile
+============================================================ */
+.mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    top: 57px;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background: rgba(8, 13, 29, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1150;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-nav-overlay.is-open {
+    display: flex;
+    opacity: 1;
+}
+
+.mobile-nav-overlay ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.mobile-nav-overlay ul li {
+    margin: 0;
+}
+
+.mobile-nav-overlay ul li a {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s, background 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 28px;
+}
+
+.mobile-nav-overlay ul li a:hover,
+.mobile-nav-overlay ul li a.active {
+    color: #06B6D4;
+    background: rgba(6, 182, 212, 0.08);
+}
+
+.mobile-nav-overlay ul li a i {
+    color: #06B6D4;
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.mobile-nav-close {
+    display: none;
+}
+
+/* ============================================================
+   PARTICLES — always fill hero section
+============================================================ */
+#particles-js {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep hero content above particles and blobs */
+.hero > .container { position: relative; z-index: 2; }
+.hero > .blob      { z-index: 1; }
+
+/* ============================================================
+   FORM — always full-width inputs
+============================================================ */
+.form-control,
+.form-control:focus {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   PROJECT SEARCH — full width on all screens
+============================================================ */
+#projectSearch {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   LOADER
+============================================================ */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+/* ============================================================
+   ≤ 1200px  —  Large tablet / small laptop
+============================================================ */
+@media (max-width: 1200px) {
+
+    .section-title { font-size: clamp(28px, 4vw, 42px); }
+
+    .profile-wrapper {
+        width: 320px;
+        height: 320px;
+    }
+
+    .about-image {
+        width: 300px;
+        height: 300px;
+    }
+
+    .navbar-brand { margin-left: 20px; }
+}
+
+/* ============================================================
+   ≤ 992px  —  Hamburger trigger, tablet landscape
+============================================================ */
+@media (max-width: 992px) {
+
+    /* ── Navbar ──
+       Force the navbar to stay fixed and visible.
+       Hide the desktop link list; show the hamburger button.
+    ── */
+    .custom-navbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1100 !important;
+        padding: 10px 0 !important;
+    }
+
+    /* Hide desktop nav links */
+    .custom-navbar .navbar-collapse {
+        display: none !important;
+    }
+
+    /* Show hamburger */
+    .hamburger-btn {
+        display: flex !important;
+    }
+
+    /* Ensure brand + hamburger sit side by side */
+    .custom-navbar .container-fluid {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding-left: 16px !important;
+        padding-right: 8px !important;
+    }
+
+    .navbar-brand {
+        margin-left: 0 !important;
+        font-size: 24px !important;
+    }
+
+    /* ── Hero ──
+       Kill both sources of excess height:
+         1. The section's own min-height:100vh
+         2. Bootstrap's min-vh-100 class on the inner row
+       Use padding alone to control vertical space.
+    ── */
+    .hero {
+        min-height: unset !important;
+        height: auto !important;
+        padding-top: 72px;    /* just enough to clear the ~60px fixed navbar */
+        padding-bottom: 40px;
+        align-items: flex-start;
+        display: block;       /* remove flex so height is driven by content */
+    }
+
+    /* Kill Bootstrap's min-vh-100 on the row — the main culprit */
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
+        flex-direction: column-reverse;
+        text-align: center;
+        align-items: center;
+        gap: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .hero .col-lg-6 {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    /* Profile image — centered, tight margin */
+    .profile-wrapper {
+        width: 260px;
+        height: 260px;
+        margin: 16px auto 8px;
+    }
+
+    /* Text column — no extra bottom gap */
+    .hero .col-lg-6:last-child {
+        padding-bottom: 0;
+    }
+
+    .hero-tag  { font-size: clamp(15px, 3vw, 20px); }
+    .hero h1   { font-size: clamp(28px, 6vw, 48px); }
+    .typing-text { font-size: clamp(16px, 3.5vw, 22px); }
+    .hero p    { font-size: clamp(13px, 2vw, 16px); }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .social-icons {
+        justify-content: center;
+        margin-top: 16px;
+    }
+
+    /* ── Other sections ── */
+    .about-section      { padding: 80px 0; }
+    .skills-section     { padding: 80px 0; }
+    .projects-section   { padding: 80px 0; }
+    .contact-section    { padding: 80px 0; }
+    .timeline-section   { padding: 80px 0; }
+    .certificates-section { padding: 80px 0; }
+
+    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+    /* Timeline — collapse to single left-aligned column */
+    .timeline::before { left: 16px; transform: none; }
+    .timeline-item    { width: 100%; left: 0 !important; padding-left: 50px; }
+
+    .section-title { font-size: clamp(26px, 4vw, 36px); }
+}
+
+/* ============================================================
+   ≤ 768px  —  Tablet portrait
+============================================================ */
+@media (max-width: 768px) {
+
+    .mobile-nav-overlay { top: 53px; }
+    .hero {
+        min-height: unset !important;
+        height: auto !important;
+        padding-top: 68px;
+        padding-bottom: 32px;
+        display: block !important;
+    }
+
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
+    }
+
+    .profile-wrapper {
+        width: 220px;
+        height: 220px;
+        margin: 16px auto 8px;
+    }
+
+    .hero h1 { font-size: clamp(24px, 7vw, 38px); }
+
+    .hero-buttons .btn {
+        padding: 11px 20px;
+        font-size: 14px;
+    }
+
+    .social-icons a {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+    }
+
+    /* About */
+    .about-section { padding: 60px 0; }
+    .about-image   { width: 240px; height: 240px; }
+    .counter-grid  { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .counter-box   { padding: 14px 8px; }
+    .counter-box h2 { font-size: clamp(20px, 5vw, 30px); }
+    .objective-card { padding: 16px; }
+
+    /* Skills */
+    .skills-section { padding: 60px 0; }
+    .skill-card     { padding: 16px; }
+
+    /* Projects */
+    .projects-section  { padding: 60px 0; }
+    .project-card img  { height: 190px; }
+    .project-content   { padding: 16px; }
+    .project-buttons   { flex-wrap: wrap; gap: 10px; }
+    .btn-view, .btn-github { flex: 1 1 calc(50% - 5px); min-width: 90px; text-align: center; }
+
+    /* Contact */
+    .contact-section { padding: 60px 0; }
+    .contact-info p  { font-size: 14px; }
+    form             { padding: 22px 16px; }
+    .form-control    { padding: 11px; }
+    .hero-btn        { width: 100%; text-align: center; margin-right: 0; padding: 12px 18px; }
+
+    /* Footer */
+    .footer          { padding: 50px 0 28px; }
+    .footer h3       { font-size: clamp(17px, 4vw, 22px); }
+    .footer-social a { width: 42px; height: 42px; font-size: 17px; margin: 0 5px; }
+
+    /* Section headings */
+    .section-title    { font-size: clamp(22px, 6vw, 30px); }
+    .section-subtitle { font-size: 11px; letter-spacing: 1.5px; }
+
+    /* Blobs — shrink so they don't overflow */
+    .blob1 { width: 160px; height: 160px; }
+    .blob2 { width: 130px; height: 130px; }
+
+    /* Scroll indicator removed */
+
+    /* Back to top */
+    #topBtn { right: 14px; bottom: 14px; width: 44px; height: 44px; font-size: 15px; }
+
+    /* Timeline */
+    .timeline         { margin-top: 30px; }
+    .timeline::before { left: 12px; width: 3px; }
+    .timeline-item    { padding-left: 38px; padding-right: 8px; }
+    .timeline-content { padding: 18px; }
+    .timeline-content h4 { font-size: 15px; }
+    .timeline-content h6 { font-size: 12px; }
+
+    /* Certificates */
+    .certificate-card img  { height: 170px; }
+    .certificate-content   { padding: 12px; }
+}
+
+/* ============================================================
+   ≤ 576px  —  Mobile
+============================================================ */
+@media (max-width: 576px) {
+
+    /* Hero */
+    .hero {
+        min-height: unset !important;
+        height: auto !important;
+        padding-top: 62px;
+        padding-bottom: 28px;
+    }
+
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
+    }
+
+    .profile-wrapper {
+        width: 190px;
+        height: 190px;
+        margin: 12px auto 6px;
+    }
+
+    .hero h1     { font-size: clamp(22px, 8vw, 34px); }
+    .hero-tag    { font-size: 13px; }
+    .typing-text { font-size: clamp(14px, 4vw, 19px); }
+    .hero p      { font-size: 13px; line-height: 22px; }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 260px;
+        padding: 11px 18px;
+        font-size: 14px;
+    }
+
+    .social-icons     { gap: 10px; }
+    .social-icons a   { width: 40px; height: 40px; font-size: 15px; }
+
+    /* About */
+    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .counter-box  { padding: 10px 4px; }
+    .counter-box h2 { font-size: 18px; }
+    .counter-box p  { font-size: 10px; }
+
+    /* Projects */
+    .project-buttons { flex-direction: column; }
+    .btn-view, .btn-github { flex: 1 1 100%; }
+
+    /* Contact */
+    form { padding: 16px 12px; }
+
+    /* Section */
+    .section-title { font-size: clamp(19px, 7vw, 26px); }
+}
+
+/* ============================================================
+   ≤ 400px  —  Very small phones
+============================================================ */
+@media (max-width: 400px) {
+
+    .hero {
+        min-height: unset !important;
+        height: auto !important;
+        padding-top: 58px;
+        padding-bottom: 24px;
+    }
+
+    .hero .row.min-vh-100,
+    .hero .row {
+        min-height: unset !important;
+        height: auto !important;
+    }
+
+    .profile-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+
+    .hero h1 { font-size: 20px; }
+
+    .counter-grid { grid-template-columns: 1fr 1fr; }
+
+    .section-title { font-size: 19px; }
+
+    .navbar-brand  { font-size: 20px !important; }
+
+    .footer-social a { width: 36px; height: 36px; font-size: 14px; margin: 0 3px; }
+}
