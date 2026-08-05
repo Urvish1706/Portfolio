@@ -27,12 +27,13 @@ DEBUG = False
 
 ALLOWED_HOSTS = [
     "urvishpatel.pythonanywhere.com",
-    "www.Urvishpatel.pythonanywhere.com",
     "127.0.0.1",
     "localhost",
 ]
 
-CSRF_TRUSTED_ORIGINS=[]
+CSRF_TRUSTED_ORIGINS = [
+    "https://urvishpatel.pythonanywhere.com",
+]
 
 
 # Application definition
