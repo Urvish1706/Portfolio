@@ -98,15 +98,75 @@ window.addEventListener("scroll", () => {
 });
 
 /* ============================================================
-   CURSOR GLOW
+   CURSOR GLOW  —  mouse + touch (rAF-driven, 60fps)
 ============================================================ */
-const glow = document.querySelector(".cursor-glow");
-if (glow) {
+(function () {
+    const glow = document.querySelector(".cursor-glow");
+    if (!glow) return;
+
+    let targetX = -300, targetY = -300;   // start off-screen
+    let currentX = -300, currentY = -300;
+    let rafId = null;
+    let isTouching = false;
+
+    // Lerp factor: 1 = instant snap (good for touch), <1 = smooth lag (desktop feel)
+    const LERP_MOUSE = 0.12;
+    const LERP_TOUCH = 1;     // instant on touch — finger IS the cursor
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function render() {
+        const factor = isTouching ? LERP_TOUCH : LERP_MOUSE;
+        currentX = lerp(currentX, targetX, factor);
+        currentY = lerp(currentY, targetY, factor);
+        glow.style.left = currentX + "px";
+        glow.style.top  = currentY + "px";
+
+        // Keep looping only while there is visible movement
+        const dx = targetX - currentX;
+        const dy = targetY - currentY;
+        if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1 || isTouching) {
+            rafId = requestAnimationFrame(render);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function startRaf() {
+        if (!rafId) rafId = requestAnimationFrame(render);
+    }
+
+    // ── Mouse ──
     document.addEventListener("mousemove", function (e) {
-        glow.style.left = e.clientX + "px";
-        glow.style.top  = e.clientY + "px";
+        isTouching = false;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        glow.style.opacity = "1";
+        startRaf();
     });
-}
+
+    // ── Touch ──
+    function handleTouch(e) {
+        if (!e.touches.length) return;
+        const t = e.touches[0];
+        targetX  = t.clientX;
+        targetY  = t.clientY;
+        isTouching = true;
+        glow.style.opacity = "1";
+        startRaf();
+    }
+
+    document.addEventListener("touchstart", handleTouch, { passive: true });
+    document.addEventListener("touchmove",  handleTouch, { passive: true });
+
+    document.addEventListener("touchend", function () {
+        isTouching = false;
+        // Fade out glow after finger lifts
+        setTimeout(function () {
+            glow.style.opacity = "0";
+        }, 400);
+    }, { passive: true });
+})();
 
 /* ============================================================
    HAMBURGER MENU

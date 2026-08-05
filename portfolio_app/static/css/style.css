@@ -280,7 +280,8 @@ body {
     pointer-events: none;
     transform: translate(-50%, -50%);
     z-index: -1;
-    transition: left .08s linear, top .08s linear;
+    will-change: left, top;
+    transition: opacity 0.4s ease;
 }
 
 /* ============================================================
