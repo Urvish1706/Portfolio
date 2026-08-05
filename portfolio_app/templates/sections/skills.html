@@ -1,0 +1,60 @@
+<section id="skills" class="skills-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">
+                My Skills
+            </span>
+
+            <h2 class="section-title">
+                Technical Skills
+            </h2>
+
+        </div>
+
+        <div class="row">
+
+            {% for skill in skills %}
+
+            <div class="col-lg-6 mb-4" data-aos="fade-up">
+
+                <div class="skill-card">
+
+                    <div class="d-flex justify-content-between">
+
+                        <div>
+
+                            <i class="{{ skill.icon }}"></i>
+
+                            <strong>{{ skill.name }}</strong>
+
+                        </div>
+
+                        <span>{{ skill.percentage }}%</span>
+
+                    </div>
+
+                    <div class="progress mt-3">
+
+                        <div
+                            class="progress-bar skill-progress"
+                            data-width="{{ skill.percentage }}"
+                            style="width:0%;">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>

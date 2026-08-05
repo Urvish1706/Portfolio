@@ -1,0 +1,77 @@
+<!-- <section id="certificates" class="certificates-section">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="section-subtitle">
+
+CERTIFICATES
+
+</span>
+
+<h2 class="section-title">
+
+Achievements
+
+</h2>
+
+</div>
+
+<div class="row">
+
+{% for certificate in certificates %}
+
+<div class="col-lg-4 mb-4">
+
+<div class="certificate-card">
+
+<img
+
+src="{{ certificate.certificate.url }}"
+
+class="img-fluid">
+
+<div class="certificate-content">
+
+<h5>
+
+{{ certificate.title }}
+
+</h5>
+
+<p>
+
+{{ certificate.organization }}
+
+</p>
+
+{% if certificate.file %}
+
+<a
+
+href="{{ certificate.file.url }}"
+
+download
+
+class="btn hero-btn w-100">
+
+Download
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section> -->

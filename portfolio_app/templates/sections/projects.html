@@ -1,0 +1,89 @@
+<section id="projects" class="projects-section">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="section-subtitle">
+
+MY WORK
+
+</span>
+
+<h2 class="section-title">
+
+Featured Projects
+
+</h2>
+
+</div>
+
+<div class="row">
+
+{% for project in projects %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="project-card">
+
+<img src="{{ project.image.url }}">
+
+<div class="project-content">
+
+<span class="badge">
+
+{{ project.category }}
+
+</span>
+
+
+<h4>
+
+{{ project.title }}
+
+</h4>
+
+<p class="project-description text-truncate">
+    {{ project.short_description }}
+</p>
+
+<div class="project-buttons">
+
+    <a
+        href="{% url 'project_detail' project.slug %}"
+        class="btn-view">
+
+        Details
+
+    </a>
+
+    {% if project.github %}
+
+    <a
+        href="{{ project.github }}"
+        target="_blank"
+        class="btn-github">
+
+        <i class="fab fa-github"></i>
+
+        GitHub
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>

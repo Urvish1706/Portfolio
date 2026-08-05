@@ -1,0 +1,89 @@
+{% load static %}
+
+<section id="home" class="hero">
+
+    <div class="blob blob1"></div>
+
+    <div class="blob blob2"></div>
+
+    <div id="particles-js"></div>
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100">
+
+            <div class="col-lg-6" data-aos="fade-right">
+
+                <span class="hero-tag">
+                    Hello, I'm
+                </span>
+
+                <h1 class="display-3 fw-bold mt-3">
+
+                    {{ hero.name }}
+
+                </h1>
+
+                <h3 class="typing-text">
+
+                    <span id="typing"></span>
+
+                </h3>
+
+                <p class="mt-4">
+
+                    {{ hero.short_description }}
+
+                </p>
+
+                <div class="hero-buttons mt-4">
+                    <a href="#contact" class="btn btn-primary btn-lg me-3">
+                        Hire Me
+                    </a>
+
+                    {% if resume %}
+                    <a href="{{ resume.file.url }}"class="btn btn-outline-light btn-lg"download>
+                        <i class="fas fa-download me-2"></i>
+                            Download Resume
+                    </a>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 text-center" data-aos="zoom-in">
+
+                <div class="profile-wrapper">
+
+                    <img src="{% static 'images/Profile.jpeg' %}"class="profile-img"alt="Urvish Patel">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="social-icons mt-5">
+
+    {% for social in socials %}
+
+        <a href="{{ social.url }}" target="_blank">
+
+            <i class="{{ social.icon }}"></i>
+
+        </a>
+
+    {% endfor %}
+
+</div>
+
+<div class="mt-4">
+
+</div>
+
+<div class="scroll-indicator">
+    <span></span>
+</div>
