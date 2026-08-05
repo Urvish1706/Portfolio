@@ -1,0 +1,417 @@
+/* ============================================================
+   RESPONSIVE.CSS
+   Breakpoints:
+     ≤1200px  Large tablet / small laptop
+     ≤992px   Tablet landscape / hamburger trigger
+     ≤768px   Tablet portrait
+     ≤576px   Mobile
+     ≤400px   Small mobile
+   All desktop styles live in style.css and are untouched.
+============================================================ */
+
+/* ── Global overflow guard ── */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================================
+   HAMBURGER BUTTON
+============================================================ */
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1100;
+    margin-right: 16px;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    border-radius: 3px;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* X state */
+.hamburger-btn.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger-btn.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger-btn.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ============================================================
+   MOBILE NAV OVERLAY
+============================================================ */
+.mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 13, 29, 0.98);
+    backdrop-filter: blur(20px);
+    z-index: 1050;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-nav-overlay.is-open {
+    display: flex;
+    opacity: 1;
+}
+
+.mobile-nav-overlay ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.mobile-nav-overlay ul li {
+    margin: 18px 0;
+}
+
+.mobile-nav-overlay ul li a {
+    color: #fff;
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.mobile-nav-overlay ul li a:hover,
+.mobile-nav-overlay ul li a.active {
+    color: #06B6D4;
+}
+
+.mobile-nav-overlay ul li a i {
+    color: #06B6D4;
+    font-size: 18px;
+}
+
+.mobile-nav-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    transition: color 0.3s;
+}
+
+.mobile-nav-close:hover { color: #06B6D4; }
+
+/* ============================================================
+   ≤ 1200px
+============================================================ */
+@media (max-width: 1200px) {
+
+    .section-title { font-size: clamp(28px, 4vw, 42px); }
+
+    .profile-wrapper {
+        width: 320px;
+        height: 320px;
+    }
+
+    .about-image {
+        width: 300px;
+        height: 300px;
+    }
+
+    .navbar-brand { margin-left: 20px; }
+}
+
+/* ============================================================
+   ≤ 992px  — hamburger trigger
+============================================================ */
+@media (max-width: 992px) {
+
+    /* Navbar */
+    .custom-navbar .navbar-collapse { display: none !important; }
+    .hamburger-btn { display: flex; }
+
+    .custom-navbar .container-fluid,
+    .custom-navbar > .container,
+    .custom-navbar > .container-fluid > .d-flex {
+        justify-content: space-between;
+    }
+
+    /* Hero */
+    .hero .row { flex-direction: column-reverse; text-align: center; padding-top: 100px; }
+    .hero .col-lg-6 { width: 100%; }
+
+    .profile-wrapper {
+        width: 280px;
+        height: 280px;
+        margin: 0 auto 40px;
+    }
+
+    .hero-tag { font-size: clamp(15px, 3vw, 20px); }
+
+    .hero h1 { font-size: clamp(30px, 6vw, 52px); }
+
+    .typing-text { font-size: clamp(16px, 3.5vw, 24px); }
+
+    .hero p { font-size: clamp(14px, 2vw, 16px); }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .social-icons {
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    /* About */
+    .about-section { padding: 80px 0; }
+    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+    /* Skills */
+    .skills-section { padding: 80px 0; }
+
+    /* Projects */
+    .projects-section { padding: 80px 0; }
+
+    /* Contact */
+    .contact-section { padding: 80px 0; }
+
+    /* Timeline */
+    .timeline::before { left: 16px; }
+    .timeline-item { width: 100%; left: 0 !important; padding-left: 50px; }
+
+    /* Section title */
+    .section-title { font-size: clamp(26px, 4vw, 36px); }
+}
+
+/* ============================================================
+   ≤ 768px
+============================================================ */
+@media (max-width: 768px) {
+
+    /* Hero */
+    .hero { min-height: 100svh; padding-bottom: 60px; }
+
+    .profile-wrapper {
+        width: 240px;
+        height: 240px;
+    }
+
+    .hero h1 { font-size: clamp(26px, 7vw, 42px); }
+
+    .hero-buttons .btn {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
+    .social-icons a {
+        width: 46px;
+        height: 46px;
+        font-size: 18px;
+    }
+
+    /* About */
+    .about-section { padding: 60px 0; }
+    .about-image { width: 260px; height: 260px; }
+    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .counter-box { padding: 16px 10px; }
+    .counter-box h2 { font-size: clamp(22px, 5vw, 32px); }
+    .objective-card { padding: 18px; }
+
+    /* Skills */
+    .skills-section { padding: 60px 0; }
+    .skill-card { padding: 18px; }
+
+    /* Projects */
+    .projects-section { padding: 60px 0; }
+    .project-card img { height: 200px; }
+    .project-content { padding: 18px; }
+    .project-buttons { flex-wrap: wrap; gap: 10px; }
+    .btn-view, .btn-github { flex: 1 1 calc(50% - 5px); min-width: 100px; text-align: center; }
+
+    /* Contact */
+    .contact-section { padding: 60px 0; }
+    .contact-info p { font-size: 15px; }
+    form { padding: 24px 18px; }
+    .form-control { padding: 12px; }
+    .hero-btn { width: 100%; text-align: center; margin-right: 0; padding: 13px 20px; }
+
+    /* Footer */
+    .footer { padding: 50px 0 30px; }
+    .footer h3 { font-size: clamp(18px, 4vw, 24px); }
+    .footer-social a { width: 44px; height: 44px; font-size: 18px; margin: 0 5px; }
+
+    /* Section headings */
+    .section-title { font-size: clamp(22px, 6vw, 32px); }
+    .section-subtitle { font-size: 11px; letter-spacing: 1.5px; }
+
+    /* Blobs — reduce size so they don't cause overflow */
+    .blob1 { width: 180px; height: 180px; }
+    .blob2 { width: 150px; height: 150px; }
+
+    /* Scroll indicator */
+    .scroll-indicator { display: none; }
+
+    /* Back to top */
+    #topBtn { right: 16px; bottom: 16px; width: 46px; height: 46px; font-size: 16px; }
+
+    /* Timeline */
+    .timeline { margin-top: 40px; }
+    .timeline::before { left: 12px; width: 3px; }
+    .timeline-item { padding-left: 40px; padding-right: 10px; }
+    .timeline-content { padding: 20px; }
+    .timeline-content h4 { font-size: 16px; }
+    .timeline-content h6 { font-size: 13px; }
+
+    /* Certificates */
+    .certificate-card img { height: 180px; }
+    .certificate-content { padding: 14px; }
+}
+
+/* ============================================================
+   ≤ 576px
+============================================================ */
+@media (max-width: 576px) {
+
+    /* Hero */
+    .profile-wrapper {
+        width: 200px;
+        height: 200px;
+    }
+
+    .hero h1 { font-size: clamp(22px, 8vw, 36px); }
+    .hero-tag { font-size: 14px; }
+    .typing-text { font-size: clamp(14px, 4vw, 20px); }
+    .hero p { font-size: 13px; line-height: 24px; }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .social-icons { gap: 12px; }
+    .social-icons a { width: 42px; height: 42px; font-size: 16px; }
+
+    /* About */
+    .counter-grid { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .counter-box { padding: 12px 6px; }
+    .counter-box h2 { font-size: 20px; }
+    .counter-box p { font-size: 11px; }
+
+    /* Projects */
+    .project-buttons { flex-direction: column; }
+    .btn-view, .btn-github { flex: 1 1 100%; }
+
+    /* Contact */
+    form { padding: 18px 14px; }
+
+    /* Section */
+    .section-title { font-size: clamp(20px, 7vw, 28px); }
+}
+
+/* ============================================================
+   ≤ 400px  — very small phones
+============================================================ */
+@media (max-width: 400px) {
+
+    .profile-wrapper {
+        width: 170px;
+        height: 170px;
+    }
+
+    .hero h1 { font-size: 22px; }
+
+    .counter-grid { grid-template-columns: 1fr 1fr; }
+
+    .section-title { font-size: 20px; }
+
+    .navbar-brand { font-size: 20px !important; }
+
+    .footer-social a { width: 38px; height: 38px; font-size: 15px; margin: 0 3px; }
+}
+
+/* ============================================================
+   PARTICLES — always fill hero
+============================================================ */
+#particles-js {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero > .container { position: relative; z-index: 1; }
+.hero > .blob { z-index: 0; }
+.hero > .scroll-indicator { z-index: 1; }
+
+/* ============================================================
+   SOCIAL ICONS — fix positioning outside hero
+============================================================ */
+.social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ============================================================
+   FORM — always full width inputs
+============================================================ */
+.form-control,
+.form-control:focus {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   PROJECT SEARCH — full width on all screens
+============================================================ */
+#projectSearch {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   LOADER — centered
+============================================================ */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}

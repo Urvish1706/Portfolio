@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-y6$9zt=q7z-osm6(d&bz_96-idlc2ygl(1%u_eue%kll_+sr42'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS=["*"]
+ALLOWED_HOSTS=["urvish1706.pythonanywhere.com",]
 
 CSRF_TRUSTED_ORIGINS=[]
 
@@ -128,6 +128,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STATICFILES_DIRS = [
 BASE_DIR / "portfolio_app/static",
@@ -136,8 +137,8 @@ BASE_DIR / "portfolio_app/static",
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
-
 MEDIA_ROOT = BASE_DIR / "media"
+
 
 LOGIN_REDIRECT_URL="/"
 
