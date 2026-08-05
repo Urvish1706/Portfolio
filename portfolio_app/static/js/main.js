@@ -121,7 +121,6 @@ function openMobileNav() {
     mobileNavOverlay.classList.add("is-open");
     hamburgerBtn.classList.add("is-open");
     hamburgerBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
 }
 
 function closeMobileNav() {
@@ -129,7 +128,6 @@ function closeMobileNav() {
     mobileNavOverlay.classList.remove("is-open");
     hamburgerBtn.classList.remove("is-open");
     hamburgerBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
 }
 
 if (hamburgerBtn)   hamburgerBtn.addEventListener("click", openMobileNav);
