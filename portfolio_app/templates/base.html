@@ -27,8 +27,8 @@
 
     <!--
         Font Awesome 6.7.2 — single authoritative import.
-        Must load BEFORE custom CSS so our stylesheets cannot
-        accidentally override FA's @font-face or ::before rules.
+        Loaded BEFORE custom CSS so our resets never override FA's
+        @font-face or ::before icon rules.
     -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -36,9 +36,10 @@
           crossorigin="anonymous"
           referrerpolicy="no-referrer">
 
-    <!-- Custom CSS — loaded after FA so our resets never break icon fonts -->
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
 
 </head>
 
@@ -46,7 +47,7 @@
 
     <div class="cursor-glow"></div>
 
-    <button id="topBtn">
+    <button id="topBtn" aria-label="Back to top">
         <i class="fas fa-arrow-up"></i>
     </button>
 

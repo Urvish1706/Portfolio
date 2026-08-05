@@ -1,57 +1,87 @@
 {% load static %}
 
-<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
-    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar" aria-label="Main navigation">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
 
         <!-- Logo -->
         <a class="navbar-brand fw-bold" href="{% url 'home' %}">
             <i class="fa-solid fa-code"></i> UP
         </a>
 
-        <!-- Mobile Button -->
-        <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNav">
-            <span><i class="fa-solid fa-bars text-white"></i></span>
-        </button>
-
-        <!-- Menu -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-
-            <ul class="navbar-nav ms-auto">
-
+        <!-- Desktop menu (hidden on ≤992px via responsive.css) -->
+        <div class="navbar-collapse" id="desktopNav">
+            <ul class="navbar-nav ms-auto d-flex flex-row align-items-center gap-1">
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'home' %}">
                         <i class="fa-solid fa-house"></i> Home
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'home' %}#about">
                         <i class="fa-solid fa-user"></i> About
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'home' %}#skills">
                         <i class="fa-solid fa-laptop-code"></i> Skills
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'home' %}#projects">
                         <i class="fa-solid fa-briefcase"></i> Projects
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'home' %}#contact">
                         <i class="fa-solid fa-envelope"></i> Contact
                     </a>
                 </li>
-
             </ul>
-
         </div>
+
+        <!-- Hamburger button (shown on ≤992px) -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
     </div>
 </nav>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <ul>
+        <li>
+            <a href="{% url 'home' %}" class="mobile-nav-link">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'home' %}#about" class="mobile-nav-link">
+                <i class="fa-solid fa-user"></i> About
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'home' %}#skills" class="mobile-nav-link">
+                <i class="fa-solid fa-laptop-code"></i> Skills
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'home' %}#projects" class="mobile-nav-link">
+                <i class="fa-solid fa-briefcase"></i> Projects
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'home' %}#contact" class="mobile-nav-link">
+                <i class="fa-solid fa-envelope"></i> Contact
+            </a>
+        </li>
+    </ul>
+
+</div>
