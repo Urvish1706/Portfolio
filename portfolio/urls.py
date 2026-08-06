@@ -4,6 +4,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 from portfolio_app.sitemaps import StaticViewSitemap
+from portfolio_app import views
 
 sitemaps = {
     'static': StaticViewSitemap,
@@ -19,6 +20,8 @@ urlpatterns = [
     {'sitemaps': sitemaps},
     name='django.contrib.sitemaps.views.sitemap'
 ),
+
+path("robots.txt", views.robots_txt),
 ]
 
 if settings.DEBUG:
