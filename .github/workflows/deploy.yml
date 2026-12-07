@@ -1,0 +1,29 @@
+name: Portfolio Auto Deployment
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: portfolio-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send deployment command
+        env:
+          API_TOKEN: ${{ secrets.PYTHONANYWHERE_API_TOKEN }}
+          USERNAME: ${{ secrets.PYTHONANYWHERE_USERNAME }}
+          CONSOLE_ID: ${{ secrets.PYTHONANYWHERE_CONSOLE_ID }}
+        run: |
+          curl --fail-with-body -sS \
+            -X POST \
+            -H "Authorization: Token $API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"input":"bash ~/deploy_portfolio.sh\n"}' \
+            "https://www.pythonanywhere.com/api/v0/user/$USERNAME/consoles/$CONSOLE_ID/send_input/"
