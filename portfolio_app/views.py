@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.http import HttpResponse
 
 from .forms import ContactForm
 from .models import (
@@ -52,4 +53,12 @@ def project_detail(request, slug):
         {
             "project": project,
         }
+    )
+
+def robots_txt(request):
+    return HttpResponse(
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://urvishpatel.pythonanywhere.com/sitemap.xml",
+        content_type="text/plain",
     )
