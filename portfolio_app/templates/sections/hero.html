@@ -38,7 +38,7 @@
                 <!-- Social icons — inside section so they stack correctly on mobile -->
                 <div class="social-icons mt-4">
                     {% for social in socials %}
-                    <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.name|default:'Social link' }}">
+                    <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social.platform|default:'Social link' }}">
                         <i class="{{ social.icon }}"></i>
                     </a>
                     {% endfor %}
@@ -49,7 +49,7 @@
             <!-- Image column -->
             <div class="col-lg-6 text-center" data-aos="zoom-in">
                 <div class="profile-wrapper">
-                    <img src="{% static 'images/Profile.jpeg' %}" class="profile-img" alt="Urvish Patel">
+                    <img src="{% if hero and hero.profile_image %}{{ hero.profile_image.url }}{% else %}{% static 'images/Profile.jpeg' %}{% endif %}" class="profile-img" alt="{{ hero.name|default:'Urvish Patel' }}">
                 </div>
             </div>
 

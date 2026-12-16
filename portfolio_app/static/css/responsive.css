@@ -300,7 +300,7 @@ img, video, iframe {
     .timeline-section   { padding: 80px 0; }
     .certificates-section { padding: 80px 0; }
 
-    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .counter-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
 
     /* Timeline — collapse to single left-aligned column */
     .timeline::before { left: 16px; transform: none; }
@@ -351,7 +351,7 @@ img, video, iframe {
     /* About */
     .about-section { padding: 60px 0; }
     .about-image   { width: 240px; height: 240px; }
-    .counter-grid  { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .counter-grid  { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .counter-box   { padding: 14px 8px; }
     .counter-box h2 { font-size: clamp(20px, 5vw, 30px); }
     .objective-card { padding: 16px; }
@@ -452,7 +452,7 @@ img, video, iframe {
     .social-icons a   { width: 40px; height: 40px; font-size: 15px; }
 
     /* About */
-    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .counter-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
     .counter-box  { padding: 10px 4px; }
     .counter-box h2 { font-size: 18px; }
     .counter-box p  { font-size: 10px; }

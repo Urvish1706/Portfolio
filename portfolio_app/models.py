@@ -166,6 +166,11 @@ class Project(models.Model):
     def __str__(self):
         return self.title
 
+    @property
+    def technology_list(self):
+        """Return stripped, non-empty technology names split by comma."""
+        return [tech.strip() for tech in self.technologies.split(",") if tech.strip()]
+
 class Certificate(models.Model):
 
     title = models.CharField(max_length=200)

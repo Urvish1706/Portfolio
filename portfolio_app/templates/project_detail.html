@@ -1,15 +1,24 @@
 {% extends "base.html" %}
 
+{% block title %}{{ project.title }} | Urvish Patel{% endblock %}
+
 {% block content %}
 
-<section class="py-5">
+<section style="padding-top: 110px; padding-bottom: 60px;">
 
 <div class="container">
+
+<div class="mb-4">
+<a href="{% url 'home' %}#projects" class="btn-back-projects">
+<i class="fas fa-arrow-left"></i> Back to Projects
+</a>
+</div>
 
 <h1>{{ project.title }}</h1>
 
 <img
 src="{{ project.image.url }}"
+alt="{{ project.title }}"
 class="img-fluid rounded my-4">
 
 <p>
@@ -24,30 +33,42 @@ Technologies
 
 </h5>
 
-<p>
+<div class="d-flex flex-wrap gap-2 mb-4">
+{% for tech in project.technology_list %}
+<span class="badge mb-0">{{ tech }}</span>
+{% endfor %}
+</div>
 
-{{ project.technologies }}
+{% if project.github or project.live_demo %}
+<div class="d-flex flex-wrap gap-2">
 
-</p>
-
+{% if project.github %}
 <a
 href="{{ project.github }}"
+target="_blank"
+rel="noopener noreferrer"
 class="btn btn-dark">
 
 GitHub
 
 </a>
+{% endif %}
 
 {% if project.live_demo %}
 
 <a
 href="{{ project.live_demo }}"
+target="_blank"
+rel="noopener noreferrer"
 class="btn btn-primary">
 
 Live Demo
 
 </a>
 
+{% endif %}
+
+</div>
 {% endif %}
 
 </div>
