@@ -9,10 +9,12 @@ window.onload = function () {
 /* ============================================================
    AOS
 ============================================================ */
-AOS.init({
-    duration: 1000,
-    once: true
-});
+if (typeof AOS !== "undefined") {
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+}
 
 /* ============================================================
    TYPED.JS
@@ -60,7 +62,7 @@ if (search) {
 window.addEventListener("scroll", () => {
     const winScroll = document.documentElement.scrollTop;
     const height    = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled  = (winScroll / height) * 100;
+    const scrolled  = height > 0 ? (winScroll / height) * 100 : 0;
     const bar = document.getElementById("progressBar");
     if (bar) bar.style.width = scrolled + "%";
 });

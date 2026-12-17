@@ -49,11 +49,7 @@
             <!-- Image column -->
             <div class="col-lg-6 text-center" data-aos="zoom-in">
                 <div class="profile-wrapper">
-                    {% if hero.profile_image %}
-                    <img src="{{ hero.profile_image.url }}" class="profile-img" alt="{{ hero.name|default:'Urvish Patel' }}">
-                    {% else %}
-                    <img src="{% static 'images/Profile.jpeg' %}" class="profile-img" alt="Urvish Patel">
-                    {% endif %}
+                    <img src="{% if hero and hero.profile_image %}{{ hero.profile_image.url }}{% else %}{% static 'images/Profile.jpeg' %}{% endif %}" class="profile-img" alt="{{ hero.name|default:'Urvish Patel' }}">
                 </div>
             </div>
 
