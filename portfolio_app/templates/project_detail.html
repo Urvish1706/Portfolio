@@ -2,14 +2,17 @@
 
 {% block content %}
 
-<section class="py-5">
+<section class="project-detail-section">
 
 <div class="container">
+
+<span class="badge mb-3">{{ project.category }}</span>
 
 <h1>{{ project.title }}</h1>
 
 <img
 src="{{ project.image.url }}"
+alt="{{ project.title }}"
 class="img-fluid rounded my-4">
 
 <p>
@@ -24,31 +27,43 @@ Technologies
 
 </h5>
 
-<p>
+<div class="d-flex flex-wrap gap-2 mb-4">
+{% for tech in project.tech_list %}
+<span class="badge mb-0">{{ tech }}</span>
+{% endfor %}
+</div>
 
-{{ project.technologies }}
-
-</p>
-
+<div class="detail-actions">
+{% if project.github %}
 <a
 href="{{ project.github }}"
-class="btn btn-dark">
+target="_blank"
+rel="noopener noreferrer"
+class="detail-btn detail-btn-github">
 
-GitHub
+<i class="fab fa-github"></i> GitHub
 
 </a>
+{% endif %}
 
 {% if project.live_demo %}
 
 <a
 href="{{ project.live_demo }}"
-class="btn btn-primary">
+target="_blank"
+rel="noopener noreferrer"
+class="detail-btn detail-btn-live">
 
-Live Demo
+<i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
 
 </a>
 
 {% endif %}
+
+<a href="{% url 'home' %}#projects" class="detail-btn detail-btn-back">
+<i class="fa-solid fa-arrow-left"></i> Back to Projects
+</a>
+</div>
 
 </div>
 

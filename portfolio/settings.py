@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -23,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-y6$9zt=q7z-osm6(d&bz_96-idlc2ygl(1%u_eue%kll_+sr42'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.environ.get("DJANGO_DEBUG", "True" if os.name == "nt" else "False").lower() == "true"
 
 ALLOWED_HOSTS = [
     "urvishpatel.pythonanywhere.com",
@@ -49,7 +50,6 @@ INSTALLED_APPS = [
 
     "portfolio_app",
 
-    "ckeditor",
     "django_cleanup.apps.CleanupConfig",
 ]
 
@@ -64,10 +64,6 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'portfolio.urls'
-
-from pathlib import Path
-
-BASE_DIR = Path(__file__).resolve().parent.parent
 
 TEMPLATES = [
     {
@@ -137,13 +133,13 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STATICFILES_DIRS = [
-BASE_DIR / "portfolio_app/static",
+    BASE_DIR / "portfolio_app/static",
 ]
-
-STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 
 LOGIN_REDIRECT_URL="/"

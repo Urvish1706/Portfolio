@@ -18,7 +18,7 @@ Featured Projects
 
 </div>
 
-<div class="row">
+<div class="row justify-content-center">
 
 {% for project in projects %}
 
@@ -26,7 +26,7 @@ Featured Projects
 
 <div class="project-card">
 
-<img src="{{ project.image.url }}">
+<img src="{{ project.image.url }}" alt="{{ project.title }}">
 
 <div class="project-content">
 
@@ -62,6 +62,7 @@ Featured Projects
     <a
         href="{{ project.github }}"
         target="_blank"
+        rel="noopener noreferrer"
         class="btn-github">
 
         <i class="fab fa-github"></i>

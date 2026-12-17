@@ -17,18 +17,20 @@ AOS.init({
 /* ============================================================
    TYPED.JS
 ============================================================ */
-new Typed("#typing", {
-    strings: [
-        "Python Developer",
-        "Django Developer",
-        "Backend Developer",
-        "Web Developer",
-        "BCA Graduate"
-    ],
-    typeSpeed: 80,
-    backSpeed: 40,
-    loop: true
-});
+if (document.getElementById("typing") && typeof Typed !== "undefined") {
+    new Typed("#typing", {
+        strings: [
+            "Python Developer",
+            "Django Developer",
+            "Backend Developer",
+            "Web Developer",
+            "BCA Graduate"
+        ],
+        typeSpeed: 80,
+        backSpeed: 40,
+        loop: true
+    });
+}
 
 /* ============================================================
    SKILL PROGRESS BARS
@@ -190,7 +192,15 @@ function closeMobileNav() {
     hamburgerBtn.setAttribute("aria-expanded", "false");
 }
 
-if (hamburgerBtn)   hamburgerBtn.addEventListener("click", openMobileNav);
+if (hamburgerBtn) {
+    hamburgerBtn.addEventListener("click", () => {
+        if (mobileNavOverlay && mobileNavOverlay.classList.contains("is-open")) {
+            closeMobileNav();
+        } else {
+            openMobileNav();
+        }
+    });
+}
 if (mobileNavClose) mobileNavClose.addEventListener("click", closeMobileNav);
 
 // Close when a mobile link is clicked

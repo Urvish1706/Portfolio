@@ -237,7 +237,7 @@ img, video, iframe {
     .hero {
         min-height: unset !important;
         height: auto !important;
-        padding-top: 72px;    /* just enough to clear the ~60px fixed navbar */
+        padding-top: 88px;    /* clear the fixed navbar + profile ring */
         padding-bottom: 40px;
         align-items: flex-start;
         display: block;       /* remove flex so height is driven by content */
@@ -300,7 +300,7 @@ img, video, iframe {
     .timeline-section   { padding: 80px 0; }
     .certificates-section { padding: 80px 0; }
 
-    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .counter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 
     /* Timeline — collapse to single left-aligned column */
     .timeline::before { left: 16px; transform: none; }
@@ -318,7 +318,7 @@ img, video, iframe {
     .hero {
         min-height: unset !important;
         height: auto !important;
-        padding-top: 68px;
+        padding-top: 84px;
         padding-bottom: 32px;
         display: block !important;
     }
@@ -351,7 +351,7 @@ img, video, iframe {
     /* About */
     .about-section { padding: 60px 0; }
     .about-image   { width: 240px; height: 240px; }
-    .counter-grid  { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .counter-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .counter-box   { padding: 14px 8px; }
     .counter-box h2 { font-size: clamp(20px, 5vw, 30px); }
     .objective-card { padding: 16px; }
@@ -362,13 +362,15 @@ img, video, iframe {
 
     /* Projects */
     .projects-section  { padding: 60px 0; }
+    .project-detail-section { padding: 96px 0 60px; }
+    section[id] { scroll-margin-top: 64px; }
     .project-card img  { height: 190px; }
     .project-content   { padding: 16px; }
     .project-buttons   { flex-wrap: wrap; gap: 10px; }
     .btn-view, .btn-github { flex: 1 1 calc(50% - 5px); min-width: 90px; text-align: center; }
 
     /* Contact */
-    .contact-section { padding: 60px 0; }
+    .contact-section { padding: 60px 0 90px; }
     .contact-info p  { font-size: 14px; }
     form             { padding: 22px 16px; }
     .form-control    { padding: 11px; }
@@ -414,7 +416,7 @@ img, video, iframe {
     .hero {
         min-height: unset !important;
         height: auto !important;
-        padding-top: 62px;
+        padding-top: 78px;
         padding-bottom: 28px;
     }
 
@@ -452,10 +454,10 @@ img, video, iframe {
     .social-icons a   { width: 40px; height: 40px; font-size: 15px; }
 
     /* About */
-    .counter-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .counter-box  { padding: 10px 4px; }
-    .counter-box h2 { font-size: 18px; }
-    .counter-box p  { font-size: 10px; }
+    .counter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .counter-box  { padding: 14px 8px; }
+    .counter-box h2 { font-size: 20px; }
+    .counter-box p  { font-size: 12px; }
 
     /* Projects */
     .project-buttons { flex-direction: column; }
@@ -476,7 +478,7 @@ img, video, iframe {
     .hero {
         min-height: unset !important;
         height: auto !important;
-        padding-top: 58px;
+        padding-top: 74px;
         padding-bottom: 24px;
     }
 
