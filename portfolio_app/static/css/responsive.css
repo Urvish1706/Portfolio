@@ -366,8 +366,8 @@ img, video, iframe {
     section[id] { scroll-margin-top: 64px; }
     .project-card img  { height: 190px; }
     .project-content   { padding: 16px; }
-    .project-buttons   { flex-wrap: wrap; gap: 10px; }
-    .btn-view, .btn-github { flex: 1 1 calc(50% - 5px); min-width: 90px; text-align: center; }
+    .project-buttons   { flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-view, .btn-github { flex: 1 1 calc(50% - 5px); min-width: 110px; text-align: center; }
 
     /* Contact */
     .contact-section { padding: 60px 0 90px; }
@@ -460,8 +460,8 @@ img, video, iframe {
     .counter-box p  { font-size: 12px; }
 
     /* Projects */
-    .project-buttons { flex-direction: column; }
-    .btn-view, .btn-github { flex: 1 1 100%; }
+    .project-buttons { flex-direction: row; align-items: center; gap: 10px; }
+    .btn-view, .btn-github { flex: 1 1 calc(50% - 5px); padding: 11px 12px; font-size: 14px; }
 
     /* Contact */
     form { padding: 16px 12px; }
